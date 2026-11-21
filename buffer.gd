@@ -2,6 +2,17 @@ extends Object
 class_name Buffer
 
 """
+# Jump buffer example
+var bfloor = Buffer.new()
+var bjump = Buffer.new()
+# ...
+if is_on_floor(): bfloor.queue()
+if Input.is_action_just_pressed("jump"):
+	if bfloor.is_queued(): jump()
+	else: bjump.queue()
+if is_on_floor() and bjump.is_queued():
+	jump()
+
 # Firerate example:
 var _buffer = Buffer.new(400)
 if not _buffer.is_queued():
