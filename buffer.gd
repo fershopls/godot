@@ -20,17 +20,27 @@ if not _buffer.is_queued():
 	# attack()
 """
 
-var ttl_ms: int
+var wait_time: float
 var queued_at: int
 
-func _init(ttl_ms: int = 60):
-	self.ttl_ms = ttl_ms
+func _init(wait_time: float = 0.06):
+	self.wait_time = float(wait_time)
 
-func queue():
+func queue(wait_time = null):
+	if wait_time: self.wait_time = float(wait_time)
 	queued_at = _now()
 
 func is_queued():
-	return _now() - queued_at <= ttl_ms
+	return _now() - queued_at <= wait_time * 1000.0
+
+func is_stopped():
+	return not is_queued()
+
+func is_queueable(wait_time = null):
+	if is_stopped():
+		queue(wait_time)
+		return true
+	return false
 
 func clear():
 	queued_at = 0
